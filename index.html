@@ -1,0 +1,1031 @@
+  
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" 
+    rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="aplle.css">
+    <title>Apple</title>
+    <style>
+         .toggler-icon-x{
+        display: none;
+    }
+    .navbar-toggler:not(.collapsed) .toggler-icon{
+        display: none; 
+    }
+    .navbar-toggler:not(.collapsed) .toggler-icon-x{
+        display: inline;
+    }
+    
+    .navbar-toggler:focus,.navbar-toggler:active{
+        outline: none !important;
+        box-shadow: none !important;
+    }
+    .entertainment-section {
+    background-color: #f5f5f7;
+    padding: 60px 0;
+    overflow: hidden;
+}
+
+.entertainment-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+/* CAROUSEL */
+.entertainment-carousel {
+    overflow: hidden;
+    width: 100%;
+}
+
+/* TRACK ANIMÉ */
+.entertainment-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 25s linear infinite;
+}
+
+/* PAUSE AU SURVOL */
+.entertainment-carousel:hover .entertainment-track {
+    animation-play-state: paused;
+}
+
+/* CARD */
+.entertainment-card {
+    flex: 0 0 300px;
+    margin-right: 20px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.entertainment-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ANIMATION */
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .entertainment-title {
+        font-size: 28px;
+    }
+
+    .entertainment-card {
+        flex: 0 0 220px;
+    }
+
+    .entertainment-card img {
+        height: 140px;
+    }
+}
+.accordion-button{
+    background-color: white !important;
+    box-shadow: none !important;
+}
+/*.accordion-button:hover{
+background-color: transparent !important;
+box-shadow: none !important;
+}*/
+.accordion-item{
+    border-left: none !important;
+    border-right: none !important;
+}
+
+
+/* Contenu sous l'image - Ajusté pour être responsive */
+.apple-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px 15px;
+    background-color: #f5f5f7;
+    bottom: 100px;
+}
+
+/* Desktop : contenu superposé */
+@media (min-width: 768px) {
+    .apple-hero-content {
+        margin-top: -50px !important;
+        transform: translateY(-50px) !important;
+        padding-top: 0;
+        padding-bottom: 40px;
+    }
+    
+    .carousel {
+        margin-bottom: -20px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .apple-hero-content {
+        bottom: 200px !important;
+        transform: translateY(0) !important;
+        padding: 20px 15px;
+    }
+    
+    .carousel {
+        margin-bottom: 15px;
+    }
+    
+    /* Images mobile plus grandes */
+    #appleCarouselMobile .carousel-item img {
+        width: 100%;       /* occupe toute la largeur */
+        height: auto;      /* garde les proportions */
+        min-height: 450px; /* minimum pour que l'image soit plus grande */
+        object-fit: cover; /* remplissage esthétique */
+    }
+    
+}/* 1. Applique la transition à TOUS les éléments du carrousel */
+#appleCarouselDesktop .carousel-item,
+#appleCarouselMobile .carousel-item {
+    /* Cette déclaration est cruciale pour que l'effet fonctionne */
+    transition: opacity 0.8s ease-in-out, transform 1.4s ease-in-out;
+}
+
+/* 2. Pour les carrousels avec la classe 'carousel-fade', assure le chevauchement */
+#appleCarouselDesktop.carousel-fade .carousel-item,
+#appleCarouselMobile.carousel-fade .carousel-item {
+    /* Cette règle ne change pas, elle positionne les images */
+    transition-property: opacity, transform;
+}
+
+/* 3. L'image visible (active) */
+#appleCarouselDesktop .carousel-item.active,
+#appleCarouselMobile .carousel-item.active,
+#appleCarouselDesktop.carousel-fade .carousel-item.active,
+#appleCarouselMobile.carousel-fade .carousel-item.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 4. L'image cachée (inactive) */
+#appleCarouselDesktop .carousel-item:not(.active),
+#appleCarouselMobile .carousel-item:not(.active),
+#appleCarouselDesktop.carousel-fade .carousel-item:not(.active),
+#appleCarouselMobile.carousel-fade .carousel-item:not(.active) {
+    opacity: 0;
+    transform: scale(1.03);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: block;
+}
+.hero-section {
+    position: relative;
+}
+
+.hero-content {
+    position: absolute;
+    top: 70px !important;      
+    left: 50%;
+    transform: translateX(-50%); /* On enlève translateY */
+    text-align: center;
+    z-index: 10;
+}
+
+.hero-section img {
+    display: block;
+}
+.hero-content h1 span {
+    font-size: 0.75em;           /* un peu plus petit que "iPad" */
+    font-weight: 300;            /* très fin/délicat */
+    font-style: italic !important;          /* italic Apple */
+    color: #007aff;              /* bleu Apple */
+    letter-spacing: 0.5px;       /* léger espacement */
+    text-transform: lowercase;   /* "air" en minuscules */
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; /* Police Apple */
+    position: relative;
+    top: -2px;                   /* léger ajustement vertical */
+}
+
+
+.btn-buy {
+    border: 1px solid #0071e3;
+    color: #0071e3;
+    background: transparent;
+    padding: 10px 25px;
+    border-radius: 25px;     /* arrondi Apple */
+    transition: 0.25s ease;
+    text-decoration: none;
+}
+
+.btn-buy:hover {
+    background: #0071e3;
+    color: white;
+}
+
+/* Ajustements pour mobile */
+@media (max-width: 767.98px) {
+    .hero-section {
+        overflow: hidden; /* Empêche le débordement */
+    }
+    
+    .hero-section .hero-image {
+        height: 80vh !important; /* Réduit la hauteur sur mobile */
+        min-height: 500px; /* Hauteur minimum */
+    }
+    
+    .hero-content {
+        position: absolute;
+        top: 15%; /* Position plus haute sur mobile */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%; /* Largeur réduite */
+        padding: 20px;
+    }
+    
+    /* Espace supplémentaire autour du contenu */
+    .hero-content h1 {
+        margin-bottom: 1rem !important;
+    }
+    
+    .hero-content p {
+        margin-bottom: 2rem !important;
+    }
+}
+
+/* Desktop - garder le style original */
+@media (min-width: 768px) {
+    .hero-content {
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+    }
+}
+
+/* Ajustement pour les petits téléphones */
+@media (max-width: 576px) {
+    .hero-section .hero-image {
+        height: 70vh !important; /* Encore plus petit sur très petits écrans */
+        min-height: 450px;
+    }
+    
+    .hero-content {
+        top: 12%;
+        padding: 15px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    .hero-content p {
+        font-size: 1.1rem !important;
+    }
+}
+    </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg d-flex fixed-top" style="background-color: rgba(244, 244, 250, 0.72); backdrop-filter: saturate(180%) blur(20px);">
+    <div class="container-fluid justify-content-between">
+        <!-- Mobile: Logo Apple -->
+        <a href="#" class="d-md-none"><i class="fa-brands fa-apple text-dark" style="font-size: 1.2rem;"></i></a>
+        
+        <!-- Mobile: Search, Cart & Menu -->
+        <div class="d-md-none d-flex align-items-center" id="mobile-icons">
+            <i class="fa-solid fa-magnifying-glass text-dark mx-2"></i>
+            <i class="fa-solid fa-bag-shopping text-dark mx-2"></i>
+			
+            <button class="navbar-toggler collapsed text-dark border-0" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars toggler-icon"></i>
+                <i class="fa-solid fa-xmark toggler-icon-x"></i>
+            </button>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="collapse navbar-collapse justify-content-md-center" id="navbarSupportedContent">
+            <ul class="gap-md-3 navbar-nav align-items-center">
+                <!-- Logo Apple (Desktop) -->
+                <li class="nav-item d-none d-md-flex">
+                    <a href="https://www.apple.com/" class="nav-link px-2">
+                        <i class="fa-brands fa-apple text-dark" style="font-size: 1.2rem;"></i>
+                    </a>
+                </li>
+                <!-- Tous les liens avec taille réduite -->
+                <li class="nav-item"><a href="https://www.apple.com/store" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">Store</a></li>
+                <li class="nav-item"><a href="https://www.apple.com/mac" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">Mac</a></li>
+                <li class="nav-item"><a href="https://www.apple.com/ipad" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">iPad</a></li>
+                <li class="nav-item"><a href="https://www.apple.com/iphone" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">iPhone</a></li>
+                <li class="nav-item"><a href="https://www.apple.com/watch" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">Watch</a></li>
+                <li class="nav-item"><a href="https://www.apple.com/apple-vision-pro" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">Vision</a></li>
+                <li class="nav-item"><a href="https://www.apple.com/airpods" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">AirPods</a></li>
+                <li class="nav-item"><a href="https://www.apple.com/tv-home" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">TV & Home</a></li>
+                <li class="nav-item"><a href="https://www.apple.com/services" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">Entertainment</a></li>
+                <li class="nav-item"><a href="https://www.apple.com/accessories" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">Accessories</a></li>
+                <li class="nav-item"><a href="https://support.apple.com" class="nav-link text-dark px-2 small" style="font-size: 0.75rem; letter-spacing: -0.01em;">Support</a></li>
+                
+                <!-- Search & Cart (Desktop) -->
+                <li class="nav-item d-none d-md-flex">
+                    <a href="#" class="nav-link px-2"><i class="fa-solid fa-magnifying-glass text-dark" style="font-size: 0.9rem;"></i></a>
+                </li>
+                <li class="nav-item d-none d-md-flex">
+                    <a href="https://www.apple.com/shop/bag" class="nav-link px-2"><i class="fa-solid fa-bag-shopping text-dark" style="font-size: 0.9rem;"></i></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section>
+		<!-- HERO SECTION -->
+		<div class="hero-section position-relative text-center">
+
+			<picture>
+				<source media="(max-width: 767.98px)" srcset="images/hero_iphone_family__fuz5j2v5xx6y_small.jpg">
+				<img src="images/hero_iphone_family__fuz5j2v5xx6y_large.jpg" 
+					alt="iPad Air" 
+					class="img-fluid w-100" 
+					style="height: 100vh; object-fit: cover;">
+			</picture>
+
+			<div class="hero-content text-center text-dark ">
+				<h1 class="fw-bold display-5 mb-3">iPhone</h1>
+
+				<p class="fs-5 mb-4">Discover the latest  generation of iPhone.</p>
+				<a href="#" class="btn btn-primary me-2 rounded-pill">Learn more</a>
+				<a href="#" class="btn-buy">Shop iPhone</a>
+			</div>
+		</div>
+            <!-- HERO APPLE AVEC TRANSITION -->
+		<div class="container-fluid text-center mb-4 mt-4" 
+			style="background-color: #f5f5f7;">
+
+			<!-- VERSION DESKTOP (visible à partir de md) -->
+			<div class="d-none d-md-block">
+				<!-- CAROUSEL DESKTOP -->
+				<div id="appleCarouselDesktop" class="carousel slide carousel-fade" data-bs-ride="carousel">
+					<div class="carousel-inner"> 
+						<!-- IMAGE 1 DESKTOP -->
+						<div class="carousel-item active">
+							<img src="images/hero_holiday_2025_startframe__b5c6apg48kdy_small.jpg" 
+								class="d-block mx-auto img-fluid "
+								alt="Apple Gift Logo Desktop">
+						</div>
+  	<!-- IMAGE 2 DESKTOP -->
+						<div class="carousel-item">
+							<img src="images/hero_holiday_2025__gg4r7ioqlj2i_small.jpg" 
+								class="d-block mx-auto img-fluid "
+								alt="Apple Gift Logo Variant Desktop">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- VERSION MOBILE (visible uniquement sur mobile) -->
+			<div class="d-block d-md-none">
+				<!-- CAROUSEL MOBILE -->
+				<div id="appleCarouselMobile" class="carousel slide carousel-fade mb-3" data-bs-ride="carousel">
+					<div class="carousel-inner" > 
+						<!-- IMAGE 1 MOBILE -->
+						<div class="carousel-item active">
+							<img src="images/hero_holiday_2025_startframe__b5c6apg48kdy_large.jpg" 
+								class="d-block mx-auto img-fluid apple-logo1"
+								style="max-width: 100%; height: auto;"
+								alt="Apple Gift Logo Mobile">
+						</div>
+	<!-- IMAGE 2 MOBILE -->
+						<div class="carousel-item">
+							<img src="images/hero_holiday_2025__gg4r7ioqlj2i_large.jpg" 
+								class="d-block mx-auto img-fluid apple-logo1"
+								style="max-width: 100%; height: auto;"
+								alt="Apple Gift Logo Variant Mobile">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- CONTENU COMMUN - Fonctionne pour tous les écrans -->
+			<div class="apple-hero-content pt-3 pt-md-0">
+				<h1 class="fw-bold display-5 display-md-4 mb-3">Give something special.</h1>
+				<p class="fs-5 fs-md-4 text-secondary mb-4">
+					Find what they've been waiting for all year.
+				</p>
+				<a href="#" class="btn btn-primary rounded-pill px-4 py-2">
+					Shop gifts
+				</a>
+			</div>
+	<!-- HERO SECTION -->
+<div class="hero-section position-relative text-center">
+    <picture>
+        <source media="(max-width: 767.98px)" srcset="src/images/hero_ipad_air_avail__c34ycq52exg2_small.jpg">
+        <img src="images/hero_ipad_air_avail__c34ycq52exg2_large.jpg" 
+             alt="iPad Air" 
+             class="img-fluid w-100" 
+             style="height: 100vh; object-fit: cover;">
+    </picture>
+
+    <div class="hero-content text-center text-dark">
+        <h1 class="d-flex justify-content-center align-items-center">
+            <img src="images/hero_logo_ipad_air__ejixj9pic0uq_small.png" 
+                 alt="iPad Air" 
+                 class="img-fluid mx-auto d-block">
+        </h1>
+        <p class="fs-5 mb-4">Now supercharged by the M3 chip.</p>
+        <a href="#" class="btn btn-primary me-2 rounded-pill">Learn more</a>
+        <a href="#" class="btn-buy">Buy</a>
+    </div>
+</div>
+
+	</section>
+
+
+
+
+    <section >
+
+		<div class="container-fluid px-0 mt-4"> 
+				<!-- Desktop version -->
+			<div class="d-none d-md-flex row g-3 mx-md-2">
+
+				<!-- AirPods Pro 3 -->
+				<div class="col-md-6 position-relative px-2  ">
+					<picture>
+						<source media="(max-width: 767.98px)" srcset="src/images/airpods_pro_small.jpg">
+						<img src="images/promo_airpodspro_3__f6xmza7bglei_small.jpg"
+							alt="AirPods Pro 3"
+							class="img-fluid w-100"
+							style="height: 600px; object-fit: cover;">
+					</picture>
+
+					<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-5  mt-md-1">
+						<h2 class="display-6 fw-bold text-center d-inline text-nowrap">AirPods Pro 3</h2>
+						<p class="fs-5 mb-4 text-center">The world's best in-ear<br>Active Noise Cancellation.</p>
+					
+						<div class="d-flex justify-content-center gap-3">
+							<a href="#" class="btn btn-primary rounded-pill px-4">Learn more</a>
+							<a href="#" class="btn btn-outline-primary rounded-pill px-4">Buy</a>
+						</div>
+					</div>
+				</div>
+<!-- App Store Awards -->
+				<div class="col-md-6 position-relative px-2 ">
+					<picture>
+						<source media="(max-width: 767.98px)" srcset="src/images/app_store_awards_small.jpg">
+						<img src="images/promo_app_store_awards__bux6o80mb2ia_small.jpg"
+							alt="App Store Awards"
+							class="img-fluid w-100"
+							style="height: 600px; object-fit: cover;">
+					</picture>
+
+					<div class="position-absolute top-0 start-50 translate-middle-x text-white p-5  mt-md-2">
+						<h2 class="display-6 fw-bold text-center d-inline text-nowrap">App Store Awards</h2>
+						<p class="mb-4 text-center">
+							<span class="d-inline ">Celebrate 2025's most groundbreaking apps and games.</span>
+						</p>
+						<div class="d-flex justify-content-center">
+							<a href="#" class="btn btn-light rounded-pill px-4">View the winners</a>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+
+            <!-- Mobile version (stacked) -->
+			<div class="d-md-none mt-4">
+
+				<!-- Image 1 -->
+				<div class="mb-3 position-relative mx-2">
+					<img src="images/promo_airpodspro_3__f6xmza7bglei_small.jpg"
+						class="d-block w-100" alt="AirPods Pro 3"
+						style="height: 500px; object-fit: cover;">
+					<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-4 mt-4">
+						<h2 class="fw-bold mb-3 text-center">AirPods Pro 3</h2>
+						<p class="mb-4 text-center">The world's best in-ear<br>Active Noise Cancellation.</p>
+						<div class="d-flex justify-content-center gap-2">
+							<a href="#" class="btn btn-primary rounded-pill px-3">Learn more</a>
+							<a href="#" class="btn btn-outline-primary rounded-pill px-3">Buy</a>
+						</div>
+					</div>
+				</div>
+               <!-- Image 2 -->
+				<div class="mb-3 position-relative mx-2">
+					<img src="images/promo_app_store_awards__bux6o80mb2ia_small.jpg"
+						class="d-block w-100" alt="App Store Awards"
+						style="height: 500px; object-fit: cover;">
+					<div class="position-absolute top-0 start-50 translate-middle-x text-white p-4 mt-4">
+						<h2 class="fw-bold mb-3 text-center">App Store Awards</h2>
+						<p class="mb-4 text-center">
+							<span class="d-inline d-md-none">Celebrate 2025's most groundbreaking apps and games.</span>
+						</p>
+
+						<div class="d-flex justify-content-center">
+							<a href="#" class="btn btn-light rounded-pill px-3">View the winners</a>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div> 
+        <div class="container-fluid px-0 mt-4">
+			<!-- Desktop version -->
+		<div class="d-none d-md-flex row g-3 mx-md-2">
+
+			<!-- AirPods Pro 3 -->
+			<div class="col-md-6 position-relative px-2  ">
+				<picture>
+					<source media="(max-width: 767.98px)" srcset="src/images/airpods_pro_small.jpg">
+					<img src="images/promo_apple_watch_series_11__b63hxviqvonm_small.jpg"
+						alt="AirPods Pro 3"
+						class="img-fluid w-100"
+						style="height: 600px; object-fit: cover;">
+				</picture>
+
+				<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-5  mt-md-1">
+					<h2 class="display-6 fw-bold text-center d-inline text-nowrap"><img src="src/images/promo_logo_apple_watch_series_11__d9br21pxygya_small.png" alt=""></h2>
+					<p class="mb-4 text-center">
+						<span class="d-inline text-nowrap">The ultimate way to watch you health.</span>
+					</p>
+				
+					<div class="d-flex justify-content-center gap-3">
+						<a href="#" class="btn btn-primary rounded-pill px-4">Learn more</a>
+						<a href="#" class="btn btn-outline-primary rounded-pill px-4">Buy</a>
+					</div>
+				</div>
+			</div>
+            <!-- App Store Awards -->
+			<div class="col-md-6 position-relative px-2 ">
+				<picture>
+					<source media="(max-width: 767.98px)" srcset="src/images/app_store_awards_small.jpg">
+					<img src="images/promo_ipad__fioegapg12qi_small.jpg"
+						alt="App Store Awards"
+						class="img-fluid w-100"
+						style="height: 600px; object-fit: cover;">
+				</picture>
+
+				<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-5  mt-md-2">
+					<h2 class="display-6 fw-bold text-center ">iPad</h2>
+					<p class="mb-4 text-center">
+						<span class="d-inline ">Now with the speed A16 chip and double the stating storage.</span>
+					</p>
+					<div class="d-flex justify-content-center gap-3">
+						<a href="#" class="btn btn-primary rounded-pill px-4">Learn more</a>
+						<a href="#" class="btn btn-outline-primary rounded-pill px-4">Buy</a>
+					</div>
+				</div>
+			</div>
+
+		</div>
+        <!-- Mobile version (stacked) -->
+		<div class="d-md-none mt-4">
+
+			<!-- Image 1 -->
+			<div class="mb-3 position-relative mx-2">
+				<img src="images/promo_apple_watch_series_11__b63hxviqvonm_small.jpg"
+					class="d-block w-100" alt="AirPods Pro 3"
+					style="height: 500px; object-fit: cover;">
+				<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-4 mt-4">
+					<h2 class="fw-bold mb-3 text-center"> Watch Series 11</h2>
+					<p class="mb-4 d-md-none">
+						<span class="d-md-none">The ultimate way to watch you health.</span>
+					</p>
+					<div class="d-flex justify-content-center gap-2">
+						<a href="#" class="btn btn-primary rounded-pill px-3">Learn more</a>
+						<a href="#" class="btn btn-outline-primary rounded-pill px-3">Buy</a>
+					</div>
+				</div>
+			</div>
+            <!-- Image 2 -->
+			<div class="mb-3 position-relative mx-2">
+				<img src="images/promo_ipad__fioegapg12qi_small.jpg"
+					class="d-block w-100" alt="App Store Awards"
+					style="height: 500px; object-fit: cover;">
+				<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-4 mt-4">
+					<h2 class="fw-bold mb-3 text-center">iPad</h2>
+					<p class="mb-4 text-center">
+						<span class=" d-md-none">Now with the speed A16 chip and double the stating storage.</span>
+					</p>
+
+					<div class="d-flex justify-content-center gap-2">
+						<a href="#" class="btn btn-primary rounded-pill px-3">Learn more</a>
+						<a href="#" class="btn btn-outline-primary rounded-pill px-3">Buy</a>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		</div>
+
+
+        <div class="container-fluid px-0 mt-4">
+			<!-- Desktop version -->
+		<div class="d-none d-md-flex row g-3 mx-md-2">
+
+			<!-- AirPods Pro 3 -->
+			<div class="col-md-6 position-relative px-2  ">
+				<picture>
+					<source media="(max-width: 767.98px)" srcset="images/airpods_pro_small.jpg">
+					<img src="images/promo_iphone_tradein__bugw15ka691e_small.jpg"
+						alt="AirPods Pro 3"
+						class="img-fluid w-100"
+						style="height: 600px; object-fit: cover;">
+				</picture>
+
+				<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-5  mt-md-1">
+					<h2 class="display-6 fw-bold text-center"><img src="images/promo_logo_iphone_tradein__7y3gtai5az66_small.png" alt=""></h2>
+					<p class="mb-4 text-center">Get up to $180–$670 in&nbsp;credit when you trade&nbsp;in iPhone&nbsp;13 or higher.<sup class="footnote footnote-number" aria-label="Footnote 1">1</sup></p>
+				
+					<div class="d-flex justify-content-center gap-3">
+						<a href="#" class="btn btn-primary rounded-pill px-4">Get your estimate</a>
+						
+					</div>
+				</div>
+			</div>
+            <!-- App Store Awards -->
+			<div class="col-md-6 position-relative px-2 ">
+				<picture>
+					<source media="(max-width: 767.98px)" srcset="images/app_store_awards_small.jpg">
+					<img src="images/promo_apple_card__5cm7draujpey_small.jpg"
+						alt="App Store Awards"
+						class="img-fluid w-100"
+						style="height: 600px; object-fit: cover;">
+				</picture>
+
+				<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-5  mt-md-2">
+					<h2 class="display-6 fw-bold text-center"><img src="images/logo__dcojfwkzna2q_small.png" alt=""></h2>
+
+					<p class="mb-4 text-center">
+						<span class="d-inline ">Get up to 3% Daily&nbsp;Cash back with every purchase.</span>
+					</p>
+					<div class="d-flex justify-content-center gap-3">
+						<a href="#" class="btn btn-primary rounded-pill px-4">Learn more</a>
+						<a href="#" class="btn btn-outline-primary rounded-pill px-4">Buy</a>
+					</div>
+				</div>
+                <!-- Mobile version (stacked) -->
+		<div class="d-md-none mt-4">
+
+			<!-- Image 1 -->
+			<div class="mb-3 position-relative mx-2">
+				<img src="images/promo_iphone_tradein__bugw15ka691e_small.jpg"
+					class="d-block w-100" alt="AirPods Pro 3"
+					style="height: 500px; object-fit: cover;">
+				<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-4 mt-4">
+					<h2 class="display-6 fw-bold text-center"><img src="images/promo_logo_iphone_tradein__7y3gtai5az66_small.png" alt=""></h2>
+					<p class="mb-4 d-md-none">
+
+						<span class="text-center">Get up to $180–$670 in&nbsp;credit when you trade&nbsp;in iPhone&nbsp;13 or higher.<sup class="footnote footnote-number" aria-label="Footnote 1">1</sup></span>
+					</p>
+
+					<div class="d-flex justify-content-center gap-2">
+						<a href="#" class="btn btn-primary rounded-pill px-3">Get your estimate</a>
+						
+					</div>
+				</div>
+			</div>
+
+
+            	<!-- Image 2 -->
+			<div class="mb-3 position-relative mx-2">
+				<img src="images/promo_apple_card__5cm7draujpey_small.jpg"
+					class="d-block w-100" alt="App Store Awards"
+					style="height: 500px; object-fit: cover;">
+				<div class="position-absolute top-0 start-50 translate-middle-x text-dark p-4 mt-4">
+					<h2 class="fw-bold mb-3 text-center"><img src="images/logo__dcojfwkzna2q_small.png" alt=""></h2>
+					<p class="mb-4 text-center">
+						<span class=" d-md-none">Get up to 3% Daily&nbsp;Cash back with every purchase.</</span>
+					</p>
+
+					<div class="d-flex justify-content-center gap-2">
+						<a href="#" class="btn btn-primary rounded-pill px-3">Learn more</a>
+						<a href="#" class="btn btn-outline-primary rounded-pill px-3">Buy</a>
+					</div>
+				</div>
+			</div>
+
+		</div></div>
+        </section>
+        
+
+<section class="entertainment-section text-center">
+
+    <h2 class="entertainment-title  media-gallery-headline">Endless entertainment.</h2>
+    
+
+    <div class="entertainment-carousel">
+        <div class="entertainment-track">
+
+            <!-- DUPLICATION pour effet infini -->
+            <div class="entertainment-card">
+                <img src="images/show1.jpg" alt="">
+            </div>
+            <div class="entertainment-card">
+                <img src="images/charlie_brown.jpeg" alt="">
+            </div>
+            <div class="entertainment-card">
+                <img src="images/show2.jpeg" alt="">
+            </div>
+            <div class="entertainment-card">
+                <img src="images/show3.jpeg" alt="">
+            </div>
+
+            <!-- COPIE DES IMAGES -->
+            <div class="entertainment-card">
+                <img src="images/show1.jpg" alt="">
+            </div>
+            <div class="entertainment-card">
+                <img src="images/charlie_brown.jpeg" alt="">
+            </div>
+            <div class="entertainment-card">
+                <img src="images/show2.jpeg" alt="">
+            </div>
+            <div class="entertainment-card">
+                <img src="images/show3.jpeg" alt="">
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <div class="mx-3 mx-md-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="small text-muted">
+                        1. Trade-in values will vary based on the condition, year, and configuration of your eligible trade-in device. Not all devices are eligible for credit. You must be at least the age of majority to be eligible to trade in for credit or for an Apple Gift Card. Trade-in value may be applied toward qualifying new device purchase, or added to an Apple Gift Card. Actual value awarded is based on receipt of a qualifying device matching the description provided when estimate was made. Sales tax may be assessed on full value of a new device purchase. In-store trade-in requires presentation of a valid photo ID (local law may require saving this information). Offer may not be available in all stores and may vary between in-store and online trade-in. Some stores may have additional requirements. Apple or its trade-in partners reserve the right to refuse, cancel, or limit quantity of any trade-in transaction for any reason. More details are available from Apple's trade-in partner for trade-in and recycling of eligible devices. Restrictions and limitations may apply.
+                    </p>
+                    
+                    <p class="small text-muted">
+                        To access and use all Apple Card features and products available only to Apple Card users, you must add Apple Card to Wallet on an iPhone or iPad that supports and has the latest version of iOS or iPadOS. Apple Card is subject to credit approval, available only for qualifying applicants in the United States, and issued by Goldman Sachs Bank USA, Salt Lake City Branch.
+                    </p>
+                    
+                    <p class="small text-muted">
+                        Apple Payments Services LLC, a subsidiary of Apple Inc., is a service provider of Goldman Sachs Bank USA for Apple Card and Savings accounts. Neither Apple Inc. nor Apple Payments Services LLC is a bank.
+                    </p>
+                    
+                    <p class="small text-muted">
+                        If you reside in the U.S. territories, please call Goldman Sachs at 877-255-5923 with questions about Apple Card.
+                    </p>
+                    
+                    <p class="small text-muted">
+                        Learn more about how Apple Card applications are evaluated at <a href="#" class="text-dark">support.apple.com/kb/HT209218</a>.
+                    </p>
+                    
+                    <p class="small text-muted">
+                        A subscription is required for Apple Arcade, Apple Fitness+, Apple Music, and Apple TV+.
+                    </p>
+                    
+                    <p class="small text-muted">
+                        Features are subject to change. Some features, applications, and services may not be available in all regions or all languages.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+    <div class="border-top mx-3 mx-md-5 my-4"></div>
+       <div class="mx-1 d-md-none">
+        <div class="sec1 accordion-item">
+            <h3 class="h6"><button class="accordion-button text-dark" data-bs-toggle="collapse" data-bs-target="#collapseOne">Shop and Learn</button></h3>
+                <div class="px-5 collapse" id="collapseOne">
+                    <ul class="list-unstyled">
+                        <li><a href="#"class="text-decoration-none text-dark">Store</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Mac</a></li>
+                        <li><a href="#"class="text-decoration-none text-dark">Ipad</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Iphone</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Watch</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Vision</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Aiirpods</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Tv & Home</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Airtag</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Accessoire</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Gift Cards</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="sec2 accordion-item">
+            <h3 class="h6"><button class="accordion-button text-dark" data-bs-toggle="collapse" data-bs-target="#collapseOne">Apple Wallet</button></h3>
+            <div class="px-5 collapse" id="collapseTwo">
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark">Wallet</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Apple Card</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Apple Pay</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Apple Cash</a></li>
+                </ul>
+            </div>
+            </div>
+            <div class="sec3 accordion-item">
+            <h3 class="hero_holiday_2025_startframe__b5c6apg48kdy_large"><button class="accordion-button text-dark" data-bs-toggle="collapse" data-bs-target="#collapseThree">Account</button></h3>
+            <div class="px-5 collapse" id="collapseThree">
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark">Manage Your Apple Account</a></li>
+                    <li><a href="#"class="text-decoration-none text-dark">Apple Store Account</a></li>
+                    <li><a href="#"class="text-decoration-none text-dark">iCloud</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="sec4 accordion-item">
+            <h3 class="h6">
+                <button class="accordion-button text-dark" data-bs-toggle="collapse" data-bs-target="#collapseFour">Entertainment</button>
+            </h3>
+            <div class="px-5 collapse" id="collapseFour">
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark">Apple One</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Apple Tv</a></li>
+                    <li><a href="#"class="text-decoration-none text-dark">Apple Music</a></li>
+                    <li><a href="#"class="text-decoration-none text-dark">Apple Arcade</a></li>
+                    <li><a href="#"class="text-decoration-none text-dark">Apple Fitness+</a></li>
+                    <li><a href="#"class="text-decoration-none text-dark">Apple News+</a></li>
+                     <li><a href="#" class="text-decoration-none text-dark">Apple News+</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Apple Podcasts</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Apple Books</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">App Store</a></li>
+                </ul>
+                </div>
+            </div>
+            <div class="sec5 accordion-item">
+            <h3 class="h6">
+                <button class="accordion-button text-dark" data-bs-toggle="collapse" data-bs-target="#collapseFive">Apple Store</button>
+            </h3>
+            <div id="px-5 collapse" id=" collapseFive">
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark">Find a store</a></li>
+                    <li><a href="#"class="text-decoration-none text-dark">Genuis Bar</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Today at Apple</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Group Reservations/a></li>        <li><a href="#" class="text-decoration-none text-dark">Apple Camp</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Apple Store App</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Certified Refurbished</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Apple Trade In</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Financing</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Carrier Deals at Apple</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Order Status</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark">Shopping Help</a></li>
+                </ul>
+                </ul>
+                </div>
+            </div>
+    </div>
+    </div>
+  <div class="d-none d-md-flex mx-5 justify-content-between">
+        <!-- Colonne 1: Shop and Learn -->
+        <div class="col1">
+               <h3 class="h6 fw-bold mb-3">Shop and Learn</h3>
+            <div>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark small">Store</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Mac</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">iPad</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">iPhone</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Watch</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Vision</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">AirPods</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">TV & Home</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">AirTag</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Accessories</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Gift Cards</a></li>
+                </ul>
+            </div>
+            
+            <h3 class="h6 fw-bold mb-3 mt-4">Apple Wallet</h3>
+            <div>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark small">Wallet</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Card</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Pay</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Cash</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Colonne 2: Account -->
+        <div class="col2">
+            <h3 class="h6 fw-bold mb-3">Account</h3>
+            <div>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark small">Manage Your Apple Account</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Store Account</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">iCloud.com</a></li>
+                </ul>
+            </div>
+              <h3 class="h6 fw-bold mb-3 mt-4">Entertainment</h3>
+            <div>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple One</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple TV</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Music</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Arcade</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Fitness+</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple News+</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Podcasts</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Books</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">App Store</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Colonne 3: Apple Store -->
+        <div class="col3">
+            <h3 class="h6 fw-bold mb-3">Apple Store</h3>
+            <div>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark small">Find a Store</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Genius Bar</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Today at Apple</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Group Reservations</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Camp</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Store App</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Certified Refurbished</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Trade In</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Financing</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Carrier Deals at Apple</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Order Status</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Shopping Help</a></li>
+                </ul>
+            </div>
+        </div>
+        <!-- Colonne 5: Apple Values et About Apple -->
+        <div class="col5">
+            <h3 class="h6 fw-bold mb-3">Apple Values</h3>
+            <div>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark small">Accessibility</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Education</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Environment</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Inclusion and Diversity</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Privacy</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Racial Equity and Justice</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Supply Chain Innovation</a></li>
+                </ul>
+            </div> 
+             <h3 class="h6 fw-bold mb-3 mt-4">About Apple</h3>
+            <div>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none text-dark small">Newsroom</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Apple Leadership</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Career Opportunities</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Investors</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Ethics & Compliance</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Events</a></li>
+                    <li><a href="#" class="text-decoration-none text-dark small">Contact Apple</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="pt-3 mx-3 mx-md-5">
+        <p class="text-muted small text-center">
+            More ways to shop: <a href="#" class="text-primary">Find an Apple Store</a> or <a href="#" class="text-primary">other retailer</a> near you. 
+            Or call 1-800-MY-APPLE (1-800-692-7753).
+        </p>
+    </div>
+ <!-- LIGNE DE SÉPARATION entre "More ways to shop" et copyright -->
+    <div class="border-top mx-3 mx-md-5 my-3"></div>
+
+    <!-- Dernière partie (avec marges left/right) -->
+<div class="mx-3 mx-md-5 pb-3">
+
+    <!-- Ligne 1 : copyright + pays -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-start">
+        <div class="small text-muted mb-2 mb-md-0">
+            Copyright © 2025 Apple Inc. Tous droits réservés.
+        </div>
+
+        <div class="small text-muted">
+            États-Unis
+        </div>
+    </div>
+
+    <!-- Ligne 2 : liens légaux (TOUJOURS nouvelle ligne) -->
+    <div class="mt-2">
+        <div class="d-flex flex-wrap justify-content-center justify-content-md-start text-center text-md-start">
+            <a href="#" class="small text-muted text-decoration-none me-2">Politique de confidentialité</a>
+            <span class="small text-muted me-2">|</span>
+
+            <a href="#" class="small text-muted text-decoration-none me-2">Conditions d'utilisation</a>
+            <span class="small text-muted me-2">|</span>
+
+            <a href="#" class="small text-muted text-decoration-none me-2">Ventes et remboursements</a>
+            <span class="small text-muted me-2">|</span>
+
+            <a href="#" class="small text-muted text-decoration-none me-2">Légal</a>
+            <span class="small text-muted me-2">|</span>
+
+            <a href="#" class="small text-muted text-decoration-none">Plan du site</a>
+        </div>
+    </div>
+
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
